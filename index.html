@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Love 💌</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd1e8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Floating hearts background */
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.3);
+            font-size: 20px;
+            animation: float 15s infinite linear;
+            bottom: -50px;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Envelope styling */
+        .envelope-wrapper {
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+        
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(145deg, #ff6b9d, #ff8fab);
+            border-radius: 0 0 15px 15px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+            transition: all 0.6s ease;
+        }
+        
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #ff8fab;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 3;
+        }
+        
+        .envelope::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #ff6b9d;
+            border-right: 150px solid #ff6b9d;
+            border-bottom: 100px solid #ff6b9d;
+            border-radius: 0 0 15px 15px;
+            z-index: 1;
+        }
+        
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #ff9eb5;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 4;
+        }
+        
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        
+        .envelope.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            height: 180px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            transform: translateY(0);
+            transition: transform 0.8s ease 0.3s;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        .envelope.open .letter {
+            transform: translateY(-120px);
+        }
+        
+        .click-hint {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d63384;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0.8;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+        
+        /* Letter content styling */
+        .letter-content {
+            display: none;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            position: relative;
+            z-index: 20;
+            animation: fadeIn 1s ease;
+            border: 3px solid #ffb6c1;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .letter-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em;
+            color: #d63384;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .letter-header .date {
+            color: #888;
+            font-size: 0.9em;
+        }
+        
+        .letter-body {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+        
+        .letter-body p {
+            margin-bottom: 15px;
+            text-indent: 30px;
+        }
+        
+        .highlight {
+            color: #ff1493;
+            font-weight: bold;
+        }
+        
+        .letter-signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+            color: #d63384;
+            margin-top: 40px;
+        }
+        
+        .letter-signature::before {
+            content: 'With all my love,';
+            display: block;
+            font-size: 0.6em;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ffb6c1;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            color: white;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-btn:hover {
+            background: #ff69b4;
+            transform: rotate(90deg);
+        }
+        
+        .stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 100px;
+            background: #ff69b4;
+            border: 3px dashed white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            transform: rotate(-15deg);
+            opacity: 0.8;
+        }
+        
+        .wax-seal {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ff1493, #c71585);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(199, 21, 133, 0.4);
+            animation: sealPulse 2s infinite;
+        }
+        
+        @keyframes sealPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .show {
+            display: block !important;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        /* Music note animation */
+        .music-notes {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 30px;
+            color: #ff69b4;
+            opacity: 0.6;
+            animation: dance 3s infinite ease-in-out;
+        }
+        
+        @keyframes dance {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Envelope (initial view) -->
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openLetter()">
+        <div class="envelope" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="letter">💌</div>
+        </div>
+        <div class="click-hint">Click to open your letter!</div>
+    </div>
+    
+    <!-- Letter content (hidden initially) -->
+    <div class="letter-content" id="letterContent">
+        <button class="close-btn" onclick="closeLetter()">×</button>
+        <div class="stamp">💕</div>
+        
+        <div class="letter-header">
+            <h1>My Tramtoshi baby love</h1>
+            <div class="date" id="currentDate"></div>
+        </div>
+        
+        <div class="letter-body">
+            <p>
+                Every moment spent with you feels like a <span class="highlight">beautiful dream</span> I never want to wake up from. 
+                Your smile brightens my darkest days, and your laughter is the melody that plays in my heart.
+            </p>
+            
+            <p>
+                I never believed in magic until I met you. You turned my ordinary world into an 
+                <span class="highlight">extraordinary adventure</span> filled with joy, warmth, and endless possibilities.
+            </p>
+            
+            <p>
+                If I could give you one thing in life, I'd give you the ability to see yourself through my eyes. 
+                Only then would you understand how <span class="highlight">special</span> you are to me.
+            </p>
+            
+            <p>
+                You are my today and all of my tomorrows. I love you more than words could ever express, 
+                and I promise to spend every day showing you just how much you mean to me.
+            </p>
+        </div>
+        
+        <div class="wax-seal">❤️</div>
+        
+        <div class="letter-signature">
+            Your Forever
+        </div>
+    </div>
+    
+    <div class="music-notes">🎵 🎶</div>
+    
+    <script>
+        // Generate floating hearts
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 20000);
+            }, 1000);
+        }
+        
+        // Set current date
+        function setDate() {
+            const date = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = date.toLocaleDateString('en-US', options);
+        }
+        
+        // Open letter animation
+        function openLetter() {
+            const envelope = document.getElementById('envelope');
+            const wrapper = document.getElementById('envelopeWrapper');
+            const content = document.getElementById('letterContent');
+            
+            envelope.classList.add('open');
+            
+            setTimeout(() => {
+                wrapper.style.display = 'none';
+                content.classList.remove('hidden');
+                content.classList.add('show');
+            }, 1000);
+        }
+        
+        // Close letter
+        function closeLetter() {
+            const envelope = document.getElementById('envelope');
+            const wrapper = document.getElementById('envelopeWrapper');
+            const content = document.getElementById('letterContent');
+            
+            content.classList.remove('show');
+            content.classList.add('hidden');
+            wrapper.style.display = 'block';
+            
+            setTimeout(() => {
+                envelope.classList.remove('open');
+            }, 100);
+        }
+        
+        // Initialize
+        createHearts();
+        setDate();
+        
+        // Add some interactive hover effects
+        document.addEventListener('mousemove', (e) => {
+            const hearts = document.querySelectorAll('.heart');
+            hearts.forEach(heart => {
+                const rect = heart.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                const distX = e.clientX - x;
+                const distY = e.clientY - y;
+                const distance = Math.sqrt(distX * distX + distY * distY);
+                
+                if (distance < 100) {
+                    heart.style.transform = `translate(${-distX * 0.2}px, ${-distY * 0.2}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
